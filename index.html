@@ -101,29 +101,14 @@ h3 { font-weight: 800; font-size: 1.25rem; line-height: 1.3; }
 .examples { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .proj-grid { margin-top: 2.5rem; display: grid; gap: 1.5rem; }
 .proj { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 1rem; }
-.chrome { display: flex; align-items: center; gap: .375rem; padding: .5rem .75rem; background: #e2e8f0; }
-.chrome i { width: .625rem; height: .625rem; border-radius: 50%; background: #94a3b8; }
-.chrome span { flex: 1; margin-left: .5rem; padding: .125rem .5rem; background: #fff; border-radius: .25rem; font-size: .625rem; color: var(--text-muted); }
-.compare { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; padding: 1rem; background: #f1f5f9; }
-.pane-label { margin-bottom: .375rem; font-size: .75rem; font-weight: 700; color: var(--text-muted); }
-.pane-label.good { color: var(--mint-dark); }
-.screen { height: 11rem; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: .5rem; }
-.screen.before { opacity: .7; background:
-  linear-gradient(#94a3b8, #94a3b8) 8px 8px / calc(100% - 16px) 12px no-repeat,
-  repeating-linear-gradient(#cbd5e1 0 4px, transparent 4px 8px) 8px 30px / calc(100% - 16px) calc(100% - 38px) no-repeat, #fff; }
-.screen.after { border: 2px solid var(--navy); }
-.screen .bar { height: 2rem; background: var(--c); }
-.screen .inner { padding: .5rem; }
-.hl { height: .625rem; margin-bottom: .375rem; background: var(--navy); border-radius: 3px; }
-.mini-cta { margin: .75rem 0; padding: .625rem 0; background: var(--mint); color: var(--navy); border-radius: .375rem; text-align: center; font-size: .6875rem; font-weight: 800; }
-.ph { height: 1rem; background: repeating-linear-gradient(#cbd5e1 0 4px, transparent 4px 8px); }
+.proj-preview { height: 20rem; background: #f1f5f9; border-bottom: 1px solid var(--line); }
+.proj-preview iframe { width: 100%; height: 100%; border: 0; background: #fff; }
 .proj-body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem; }
+.proj-body p { margin-top: .5rem; color: var(--text-muted); line-height: 1.6; }
+.proj-link { align-self: flex-start; margin-top: 1rem; color: var(--mint-dark); font-weight: 700; text-decoration: underline; }
 .checks { display: grid; gap: .75rem; }
 .checks li { display: flex; gap: .625rem; }
 .checks .ic { margin-top: .125rem; color: var(--mint-dark); }
-.proj .checks { margin-top: 1rem; color: #334155; }
-.demo-note { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .875rem; font-weight: 600; color: var(--text-muted); }
-.proj .checks + .demo-note { margin-top: 1.25rem; }
 
 /* ---------- 5. Pricing ---------- */
 .price-grid { margin-top: 3rem; display: grid; gap: 1.5rem; }
@@ -182,14 +167,12 @@ label { display: block; margin-bottom: .375rem; font-weight: 700; }
   .steps li { display: block; }
   .steps li div { margin-top: 1.25rem; }
   .proj-grid, .price-grid { grid-template-columns: repeat(2, 1fr); }
-  .proj:last-child { grid-column: span 2; }
 }
 @media (min-width: 1024px) {
   .section { padding: 6rem 0; }
   .hero { padding: 6rem 0; }
   .hero-grid { grid-template-columns: 1fr 1fr; }
-  .proj-grid { grid-template-columns: repeat(3, 1fr); }
-  .proj:last-child { grid-column: auto; }
+  .proj-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -305,58 +288,29 @@ label { display: block; margin-bottom: .375rem; font-weight: 700; }
 <!-- 4. EXAMPLES -->
 <section id="examples" class="section examples">
   <div class="wrap">
-    <h2>Before and after makeovers</h2>
-    <p class="sub">Same business, same services. Just a site that works on the device customers actually use.</p>
+    <h2>Example websites I've built</h2>
+    <p class="sub">A couple of examples showing the kinds of clear, mobile-friendly websites I can create for local businesses.</p>
     <div class="proj-grid">
 
-      <article class="proj" style="--c:#0369a1">
-        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>cheyenneplumbing.example</span></div>
-        <div class="compare" aria-hidden="true">
-          <div><p class="pane-label">Before</p><div class="screen before"></div></div>
-          <div><p class="pane-label good">After</p><div class="screen after"><div class="bar"></div><div class="inner"><div class="hl" style="width:85%"></div><div class="hl" style="width:50%"></div><div class="mini-cta">Call Now</div><div class="ph"></div></div></div></div>
+      <article class="proj">
+        <div class="proj-preview">
+          <iframe src="https://trevor115572.github.io/template-mockup/index.html" title="Live preview of the proof-of-concept website" loading="lazy"></iframe>
         </div>
         <div class="proj-body">
-          <h3>Cheyenne Plumbing &amp; Heating</h3>
-          <ul class="checks">
-            <li><svg class="ic"><use href="#i-check"/></svg>Mobile layout that fits any screen</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Click-to-call on every page</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Fast load speed</li>
-          </ul>
-          <p class="demo-note">Live Demo Preview</p>
+          <h3>Proof-of-concept website</h3>
+          <p>A flexible layout demonstrating how a business website can introduce services, highlight features, and guide visitors toward getting in touch.</p>
+          <a class="proj-link" href="https://trevor115572.github.io/template-mockup/index.html" target="_blank" rel="noopener noreferrer">Open proof-of-concept site</a>
         </div>
       </article>
 
-      <article class="proj" style="--c:#b91c1c">
-        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>frontrangeauto.example</span></div>
-        <div class="compare" aria-hidden="true">
-          <div><p class="pane-label">Before</p><div class="screen before"></div></div>
-          <div><p class="pane-label good">After</p><div class="screen after"><div class="bar"></div><div class="inner"><div class="hl" style="width:70%"></div><div class="hl" style="width:60%"></div><div class="mini-cta">Book a Repair</div><div class="ph"></div></div></div></div>
+      <article class="proj">
+        <div class="proj-preview">
+          <iframe src="https://trevor115572.github.io/home-service/" title="Live preview of the home-service website example" loading="lazy"></iframe>
         </div>
         <div class="proj-body">
-          <h3>Front Range Auto Repair</h3>
-          <ul class="checks">
-            <li><svg class="ic"><use href="#i-check"/></svg>Mobile layout with easy-to-tap services</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Click-to-call and one-tap directions</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Fast load speed</li>
-          </ul>
-          <p class="demo-note">Live Demo Preview</p>
-        </div>
-      </article>
-
-      <article class="proj" style="--c:#0f766e">
-        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>summitfamilydental.example</span></div>
-        <div class="compare" aria-hidden="true">
-          <div><p class="pane-label">Before</p><div class="screen before"></div></div>
-          <div><p class="pane-label good">After</p><div class="screen after"><div class="bar"></div><div class="inner"><div class="hl" style="width:80%"></div><div class="hl" style="width:35%"></div><div class="mini-cta">Book Online</div><div class="ph"></div></div></div></div>
-        </div>
-        <div class="proj-body">
-          <h3>Summit Family Dental</h3>
-          <ul class="checks">
-            <li><svg class="ic"><use href="#i-check"/></svg>Mobile layout with simple appointment form</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Click-to-call front desk button</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Fast load speed</li>
-          </ul>
-          <p class="demo-note">Live Demo Preview</p>
+          <h3>Home-service website example</h3>
+          <p>A local service layout featuring a prominent call button, service descriptions, hours, and a clear quote request prompt.</p>
+          <a class="proj-link" href="https://trevor115572.github.io/home-service/" target="_blank" rel="noopener noreferrer">Open home-service example</a>
         </div>
       </article>
     </div>
