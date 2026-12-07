@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Your Brand Name] | Mobile-Friendly Website Makeovers for Local Businesses</title>
+<meta name="description" content="Fast, mobile-friendly website makeovers for local businesses in [Your City, e.g., Cheyenne, WY]. Turn phone visitors into paying customers, delivered in days, not months.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1b2d'/%3E%3Crect x='11' y='6' width='10' height='20' rx='2.5' fill='none' stroke='%2310b981' stroke-width='2.5'/%3E%3C/svg%3E">
+<style>
+/* ---------- Tokens ---------- */
+:root {
+  --navy: #0f1b2d; --navy-2: #16263d; --navy-3: #243a57;
+  --mint: #10b981; --mint-light: #34d399; --mint-dark: #047857;
+  --text-muted: #475569; --line: #e2e8f0; --bg-soft: #f8fafc;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font); color: var(--navy); background: #fff; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+svg { display: block; }
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; left: -9999px; }
+.sr-only:focus { left: .5rem; top: .5rem; z-index: 100; background: #fff; padding: .75rem; }
+.wrap { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+.narrow { max-width: 42rem; }
+.mid { max-width: 64rem; }
+.section { padding: 4rem 0; }
+.ic { width: 1.25rem; height: 1.25rem; flex-shrink: 0; }
+h2 { font-size: clamp(1.875rem, 4.5vw, 2.5rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+h3 { font-weight: 800; font-size: 1.25rem; line-height: 1.3; }
+.sub { margin-top: .75rem; font-size: 1.125rem; color: var(--text-muted); max-width: 40rem; }
+.center { text-align: center; margin-left: auto; margin-right: auto; }
+
+/* ---------- Buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: 0 1.5rem; border: 2px solid var(--mint); border-radius: .625rem; background: var(--mint); color: var(--navy); font: 700 1rem var(--font); cursor: pointer; transition: background .15s, color .15s; }
+.btn:hover { background: var(--mint-light); border-color: var(--mint-light); }
+.btn-outline { background: transparent; border-color: var(--navy); color: var(--navy); }
+.btn-outline:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+.btn-outline-light { background: transparent; border-color: rgba(255,255,255,.4); color: #fff; }
+.btn-outline-light:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.4); }
+.btn-block { width: 100%; }
+.btn-lg { font-size: 1.125rem; }
+
+/* ---------- 1. Nav ---------- */
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--navy); color: #fff; border-bottom: 1px solid rgba(255,255,255,.1); }
+.nav { height: 4rem; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 800; font-size: 1.125rem; letter-spacing: -.01em; }
+.brand svg { width: 1.75rem; height: 1.75rem; color: var(--mint); }
+.nav-links { display: none; align-items: center; gap: 1.75rem; font-size: .875rem; font-weight: 500; }
+.nav-links a:not(.btn) { padding: .75rem 0; }
+.nav-links a:not(.btn):hover { color: var(--mint); }
+.nav-links .btn { min-height: 44px; padding: 0 1.25rem; font-size: .875rem; }
+.menu-btn { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; border-radius: .5rem; color: #fff; cursor: pointer; }
+.menu-btn:hover { background: rgba(255,255,255,.1); }
+.menu-btn svg { width: 1.5rem; height: 1.5rem; }
+.menu-btn[aria-expanded="true"] .i-open, .menu-btn[aria-expanded="false"] .i-close { display: none; }
+.mobile-menu { background: var(--navy-2); border-top: 1px solid rgba(255,255,255,.1); padding: .5rem 1rem 1.25rem; font-size: 1.125rem; font-weight: 500; }
+.mobile-menu a:not(.btn) { display: block; padding: .75rem 0; min-height: 44px; }
+.mobile-menu .btn { margin-top: .75rem; }
+
+/* ---------- 2. Hero ---------- */
+.hero { background: var(--navy); color: #fff; padding: 3.5rem 0; }
+.hero-grid { display: grid; gap: 3rem; align-items: center; }
+.hero h1 { font-size: clamp(2.25rem, 6.5vw, 3.75rem); font-weight: 800; letter-spacing: -.025em; line-height: 1.05; }
+.hero .lead { margin-top: 1.5rem; max-width: 36rem; font-size: 1.125rem; line-height: 1.65; color: #cbd5e1; }
+.actions { margin-top: 2rem; display: flex; flex-direction: column; gap: .75rem; }
+.fineprint { margin-top: 1rem; font-size: .875rem; color: #94a3b8; }
+.phone-wrap { display: flex; justify-content: center; }
+.phone { position: relative; width: 270px; overflow: hidden; background: #fff; color: var(--navy); border: 9px solid var(--navy-3); border-radius: 2.4rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,.5); }
+.notch { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: 4rem; height: 1rem; background: var(--navy-3); border-radius: 999px; }
+.phone-top { display: flex; justify-content: space-between; align-items: center; padding: 2rem 1rem .75rem; border-bottom: 1px solid var(--line); font-weight: 800; font-size: .875rem; }
+.phone-top svg { width: 1.25rem; height: 1.25rem; }
+.phone-body { padding: 1rem; }
+.phone-body h3 { font-size: 1.25rem; }
+.phone-body .tag { margin-top: .25rem; font-size: .75rem; color: var(--text-muted); }
+.call-btn { margin-top: .75rem; display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .875rem; background: var(--mint); color: var(--navy); border-radius: .75rem; font-weight: 800; font-size: .875rem; animation: ring 2.4s ease-out 1; }
+.stars { margin-top: .75rem; display: flex; align-items: center; gap: .125rem; color: #f59e0b; font-size: .75rem; }
+.stars svg { width: 1rem; height: 1rem; }
+.stars span { margin-left: .25rem; color: var(--text-muted); }
+.rows { margin-top: .75rem; display: grid; gap: .5rem; }
+.rows div { display: flex; justify-content: space-between; padding: .625rem .75rem; background: #f1f5f9; border-radius: .5rem; font-size: .75rem; font-weight: 600; }
+.rows b { color: var(--mint-dark); }
+@keyframes ring { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.06) rotate(-1deg); } 30% { transform: scale(1) rotate(1deg); } 45% { transform: scale(1.04); } }
+
+/* ---------- 3. Why mobile ---------- */
+.grid-3 { margin-top: 2.5rem; display: grid; gap: 1.25rem; }
+.card { border: 1px solid var(--line); border-radius: 1rem; padding: 1.5rem; }
+.icon-box { width: 3rem; height: 3rem; display: grid; place-items: center; background: var(--navy); color: var(--mint); border-radius: .75rem; margin-bottom: 1.25rem; }
+.icon-box svg { width: 1.5rem; height: 1.5rem; }
+.big { font-size: 2.25rem; font-weight: 800; line-height: 1.1; }
+.card p { margin-top: .5rem; color: var(--text-muted); line-height: 1.6; }
+.card p.strong { margin-top: .25rem; color: var(--navy); font-weight: 700; }
+
+/* ---------- 4. Examples ---------- */
+.examples { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.proj-grid { margin-top: 2.5rem; display: grid; gap: 1.5rem; }
+.proj { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 1rem; }
+.chrome { display: flex; align-items: center; gap: .375rem; padding: .5rem .75rem; background: #e2e8f0; }
+.chrome i { width: .625rem; height: .625rem; border-radius: 50%; background: #94a3b8; }
+.chrome span { flex: 1; margin-left: .5rem; padding: .125rem .5rem; background: #fff; border-radius: .25rem; font-size: .625rem; color: var(--text-muted); }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; padding: 1rem; background: #f1f5f9; }
+.pane-label { margin-bottom: .375rem; font-size: .75rem; font-weight: 700; color: var(--text-muted); }
+.pane-label.good { color: var(--mint-dark); }
+.screen { height: 11rem; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: .5rem; }
+.screen.before { opacity: .7; background:
+  linear-gradient(#94a3b8, #94a3b8) 8px 8px / calc(100% - 16px) 12px no-repeat,
+  repeating-linear-gradient(#cbd5e1 0 4px, transparent 4px 8px) 8px 30px / calc(100% - 16px) calc(100% - 38px) no-repeat, #fff; }
+.screen.after { border: 2px solid var(--navy); }
+.screen .bar { height: 2rem; background: var(--c); }
+.screen .inner { padding: .5rem; }
+.hl { height: .625rem; margin-bottom: .375rem; background: var(--navy); border-radius: 3px; }
+.mini-cta { margin: .75rem 0; padding: .625rem 0; background: var(--mint); color: var(--navy); border-radius: .375rem; text-align: center; font-size: .6875rem; font-weight: 800; }
+.ph { height: 1rem; background: repeating-linear-gradient(#cbd5e1 0 4px, transparent 4px 8px); }
+.proj-body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem; }
+.checks { display: grid; gap: .75rem; }
+.checks li { display: flex; gap: .625rem; }
+.checks .ic { margin-top: .125rem; color: var(--mint-dark); }
+.proj .checks { margin-top: 1rem; color: #334155; }
+.demo-note { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .875rem; font-weight: 600; color: var(--text-muted); }
+.proj .checks + .demo-note { margin-top: 1.25rem; }
+
+/* ---------- 5. Pricing ---------- */
+.price-grid { margin-top: 3rem; display: grid; gap: 1.5rem; }
+.plan { position: relative; display: flex; flex-direction: column; padding: 1.75rem; border: 2px solid var(--line); border-radius: 1rem; }
+.plan.featured { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 0 0 4px var(--mint); }
+.badge { position: absolute; top: -1rem; left: 1.75rem; padding: .375rem 1rem; background: var(--mint); color: var(--navy); border-radius: 999px; font-size: .875rem; font-weight: 800; }
+.plan h3 { font-size: 1.5rem; }
+.price { margin-top: 1rem; font-size: 3rem; font-weight: 800; line-height: 1.1; }
+.price small, .price-2 small { font-size: 1rem; font-weight: 400; color: var(--text-muted); }
+.featured .price small, .featured .price-2 small { color: #cbd5e1; }
+.price-2 { margin-top: .25rem; font-size: 1.875rem; font-weight: 800; }
+.plan .checks { margin: 1.5rem 0 2rem; flex: 1; }
+.featured .checks .ic { color: var(--mint); }
+.plan .btn { margin-top: auto; }
+
+/* ---------- 6. Process ---------- */
+.process { background: var(--navy); color: #fff; }
+.steps { margin-top: 2.5rem; display: grid; gap: 2rem; }
+.steps li { display: flex; gap: 1rem; }
+.num { flex-shrink: 0; width: 3rem; height: 3rem; display: grid; place-items: center; background: var(--mint); color: var(--navy); border-radius: 50%; font-size: 1.25rem; font-weight: 800; }
+.steps p { margin-top: .5rem; color: #cbd5e1; line-height: 1.6; }
+
+/* ---------- 7. Form ---------- */
+.lead-section { background: var(--bg-soft); }
+.form-card { margin-top: 2rem; padding: 1.5rem; background: #fff; border: 1px solid var(--line); border-radius: 1rem; display: grid; gap: 1.25rem; }
+label { display: block; margin-bottom: .375rem; font-weight: 700; }
+.field { width: 100%; min-height: 48px; padding: .625rem .875rem; border: 1.5px solid #94a3b8; border-radius: .625rem; background: #fff; font: 16px var(--font); color: var(--navy); }
+.field:focus { border-color: var(--mint-dark); outline: 3px solid #a7f3d0; }
+.form-note { font-size: .875rem; color: var(--text-muted); text-align: center; }
+.form-note a { font-weight: 700; text-decoration: underline; }
+.hp { display: none; }
+
+/* ---------- 8. Footer ---------- */
+.site-footer { background: var(--navy); color: #cbd5e1; font-size: .875rem; }
+.foot-grid { display: grid; gap: 1.5rem; padding-top: 2.5rem; padding-bottom: 2.5rem; }
+.foot-brand { color: #fff; font-weight: 800; font-size: 1.125rem; }
+.foot-title { color: #fff; font-weight: 700; }
+.foot-grid p + p, .foot-title + p { margin-top: .5rem; }
+.foot-links a { display: block; padding: .5rem 0; }
+.foot-links a:hover { color: var(--mint); }
+.foot-links .onboard { color: var(--mint); font-weight: 600; text-decoration: underline; }
+.copy { padding: 1.25rem 1rem; border-top: 1px solid rgba(255,255,255,.1); text-align: center; font-size: .75rem; color: #94a3b8; }
+
+/* ---------- Breakpoints ---------- */
+@media (min-width: 640px) {
+  .wrap { padding: 0 1.5rem; }
+  .actions { flex-direction: row; }
+  .form-card { padding: 2rem; }
+  .plan { padding: 2rem; }
+}
+@media (min-width: 768px) {
+  .nav-links { display: flex; }
+  .menu-btn, .mobile-menu { display: none !important; }
+  .grid-3, .steps, .foot-grid { grid-template-columns: repeat(3, 1fr); }
+  .steps { gap: 1.5rem; }
+  .steps li { display: block; }
+  .steps li div { margin-top: 1.25rem; }
+  .proj-grid, .price-grid { grid-template-columns: repeat(2, 1fr); }
+  .proj:last-child { grid-column: span 2; }
+}
+@media (min-width: 1024px) {
+  .section { padding: 6rem 0; }
+  .hero { padding: 6rem 0; }
+  .hero-grid { grid-template-columns: 1fr 1fr; }
+  .proj-grid { grid-template-columns: repeat(3, 1fr); }
+  .proj:last-child { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .call-btn { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.2l1.4-7L2 9.4l7-.8L12 2Z"/></symbol>
+</svg>
+
+<a href="#main" class="sr-only">Skip to content</a>
+
+<!-- 1. STICKY NAV -->
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="4" width="14" height="24" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14 23h4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      [Your Brand Name]
+    </a>
+    <div class="nav-links">
+      <a href="#how">How It Works</a>
+      <a href="#examples">Examples</a>
+      <a href="#pricing">Pricing</a>
+      <a class="btn" href="#preview">Get a Free Preview</a>
+    </div>
+    <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle menu">
+      <svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </nav>
+  <div id="mobileMenu" class="mobile-menu" hidden>
+    <a href="#how">How It Works</a>
+    <a href="#examples">Examples</a>
+    <a href="#pricing">Pricing</a>
+    <a class="btn btn-block" href="#preview">Get a Free Preview</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 2. HERO -->
+<section id="top" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Your next customer is searching on their phone. Make it easy to call you.</h1>
+      <p class="lead">We rebuild outdated local business websites so they load fast, look sharp on any phone, and put a tap-to-call button right where customers need it. Live in days, not months.</p>
+      <div class="actions">
+        <a href="#preview" class="btn btn-lg">Request a Free Mobile Audit</a>
+        <a href="tel:[Your Phone Number]" class="btn btn-outline-light">Call [Your Phone Number]</a>
+      </div>
+      <p class="fineprint">Free preview. No credit card. Based in [Your City, e.g., Cheyenne, WY].</p>
+    </div>
+
+    <!-- CSS phone mockup -->
+    <div class="phone-wrap" aria-hidden="true">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="phone-top"><span>Summit Plumbing</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </div>
+        <div class="phone-body">
+          <h3>Burst pipe? We're there in 60 minutes.</h3>
+          <p class="tag">Licensed. Local. Open 24/7.</p>
+          <div class="call-btn"><svg class="ic"><use href="#i-phone"/></svg> Tap to Call Now</div>
+          <div class="stars">
+            <svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg>
+            <span>4.9 from 212 reviews</span>
+          </div>
+          <div class="rows">
+            <div>Water heaters <b>Same day</b></div>
+            <div>Drain cleaning <b>Same day</b></div>
+            <div>Furnace repair <b>Free quote</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. WHY MOBILE MATTERS -->
+<section class="section">
+  <div class="wrap">
+    <h2 style="max-width:42rem">Most of your customers find you on a phone. Does your site keep up?</h2>
+    <div class="grid-3">
+      <article class="card">
+        <div class="icon-box"><svg><use href="#i-pin"/></svg></div>
+        <div class="big">60%+</div>
+        <p class="strong">of local searches happen on a phone.</p>
+        <p>If your site is built for a desktop from 2012, you're failing the test most customers give you first.</p>
+      </article>
+      <article class="card">
+        <div class="icon-box"><svg><use href="#i-bolt"/></svg></div>
+        <h3>Slow sites send customers to your competitor.</h3>
+        <p>People searching "plumber near me" won't wait or pinch-and-zoom. They tap back and call the next result.</p>
+      </article>
+      <article class="card">
+        <div class="icon-box"><svg><use href="#i-phone"/></svg></div>
+        <h3>Click-to-call makes booking effortless.</h3>
+        <p>One tap and your phone rings. No hunting for a number, no typing, no friction between interest and a booked job.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. EXAMPLES -->
+<section id="examples" class="section examples">
+  <div class="wrap">
+    <h2>Before and after makeovers</h2>
+    <p class="sub">Same business, same services. Just a site that works on the device customers actually use.</p>
+    <div class="proj-grid">
+
+      <article class="proj" style="--c:#0369a1">
+        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>cheyenneplumbing.example</span></div>
+        <div class="compare" aria-hidden="true">
+          <div><p class="pane-label">Before</p><div class="screen before"></div></div>
+          <div><p class="pane-label good">After</p><div class="screen after"><div class="bar"></div><div class="inner"><div class="hl" style="width:85%"></div><div class="hl" style="width:50%"></div><div class="mini-cta">Call Now</div><div class="ph"></div></div></div></div>
+        </div>
+        <div class="proj-body">
+          <h3>Cheyenne Plumbing &amp; Heating</h3>
+          <ul class="checks">
+            <li><svg class="ic"><use href="#i-check"/></svg>Mobile layout that fits any screen</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Click-to-call on every page</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Fast load speed</li>
+          </ul>
+          <p class="demo-note">Live Demo Preview</p>
+        </div>
+      </article>
+
+      <article class="proj" style="--c:#b91c1c">
+        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>frontrangeauto.example</span></div>
+        <div class="compare" aria-hidden="true">
+          <div><p class="pane-label">Before</p><div class="screen before"></div></div>
+          <div><p class="pane-label good">After</p><div class="screen after"><div class="bar"></div><div class="inner"><div class="hl" style="width:70%"></div><div class="hl" style="width:60%"></div><div class="mini-cta">Book a Repair</div><div class="ph"></div></div></div></div>
+        </div>
+        <div class="proj-body">
+          <h3>Front Range Auto Repair</h3>
+          <ul class="checks">
+            <li><svg class="ic"><use href="#i-check"/></svg>Mobile layout with easy-to-tap services</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Click-to-call and one-tap directions</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Fast load speed</li>
+          </ul>
+          <p class="demo-note">Live Demo Preview</p>
+        </div>
+      </article>
+
+      <article class="proj" style="--c:#0f766e">
+        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>summitfamilydental.example</span></div>
+        <div class="compare" aria-hidden="true">
+          <div><p class="pane-label">Before</p><div class="screen before"></div></div>
+          <div><p class="pane-label good">After</p><div class="screen after"><div class="bar"></div><div class="inner"><div class="hl" style="width:80%"></div><div class="hl" style="width:35%"></div><div class="mini-cta">Book Online</div><div class="ph"></div></div></div></div>
+        </div>
+        <div class="proj-body">
+          <h3>Summit Family Dental</h3>
+          <ul class="checks">
+            <li><svg class="ic"><use href="#i-check"/></svg>Mobile layout with simple appointment form</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Click-to-call front desk button</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Fast load speed</li>
+          </ul>
+          <p class="demo-note">Live Demo Preview</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PRICING -->
+<section id="pricing" class="section">
+  <div class="wrap mid">
+    <h2 class="center">Simple, transparent pricing</h2>
+    <p class="sub center">No hidden fees. No long contracts. Pick the way you like to pay.</p>
+    <div class="price-grid">
+
+      <article class="plan featured">
+        <span class="badge">Most Popular</span>
+        <h3>Monthly Care Plan</h3>
+        <p class="price">$99 <small>setup</small></p>
+        <p class="price-2">+ $99<small>/month</small></p>
+        <ul class="checks">
+          <li><svg class="ic"><use href="#i-check"/></svg>Custom mobile-friendly redesign</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Fast hosting included</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Automatic SSL security</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Up to 2 content updates per month</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Cancel anytime</li>
+        </ul>
+        <a href="#preview" data-plan="Monthly Plan ($99/mo)" class="btn btn-block">Start With the Monthly Plan</a>
+      </article>
+
+      <article class="plan">
+        <h3>One-Time Makeover</h3>
+        <p class="price">$600 <small>flat fee</small></p>
+        <p class="price-2"><small>Pay once. It's yours.</small></p>
+        <ul class="checks">
+          <li><svg class="ic"><use href="#i-check"/></svg>Full mobile-friendly redesign</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Click-to-call and contact form setup</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Domain connection</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>100% file ownership</li>
+        </ul>
+        <a href="#preview" data-plan="One-Time Makeover ($600)" class="btn btn-outline btn-block">Get the One-Time Makeover</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PROCESS -->
+<section id="how" class="section process">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><span class="num">1</span><div><h3>Send your current website link</h3><p>Fill out the short form below. It takes about a minute.</p></div></li>
+      <li><span class="num">2</span><div><h3>Review your live mobile preview</h3><p>See your new site on your own phone before you pay anything.</p></div></li>
+      <li><span class="num">3</span><div><h3>Launch on your domain in days</h3><p>Love it? We connect your domain and go live. No months of waiting.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7. LEAD CAPTURE FORM -->
+<section id="preview" class="section lead-section">
+  <div class="wrap narrow">
+    <h2 class="center">Get your free mobile preview</h2>
+    <p class="sub center">Send your site link and I'll show you what it could look like on a phone. Free, no pressure.</p>
+
+    <!-- PASTE YOUR FORMSPREE LINK BELOW: replace YOUR_FORMSPREE_ENDPOINT with something like https://formspree.io/f/abcdwxyz -->
+    <form action="YOUR_FORMSPREE_ENDPOINT" method="POST" class="form-card">
+      <input type="hidden" name="_subject" value="New free preview request">
+      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div><label for="name">Your name</label><input class="field" id="name" name="name" type="text" autocomplete="name" required></div>
+      <div><label for="business">Business name</label><input class="field" id="business" name="business" type="text" autocomplete="organization" required></div>
+      <div><label for="url">Current website URL</label><input class="field" id="url" name="website" type="text" inputmode="url" placeholder="yourbusiness.com"></div>
+      <div><label for="contact">Email or phone</label><input class="field" id="contact" name="contact" type="text" autocomplete="email" required></div>
+      <div>
+        <label for="interest">Interested in</label>
+        <select class="field" id="interest" name="interest">
+          <option>Monthly Plan ($99/mo)</option>
+          <option>One-Time Makeover ($600)</option>
+          <option selected>Not Sure Yet</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-lg btn-block">Request a Free Mobile Audit</button>
+      <p class="form-note">Prefer to talk? Call <a href="tel:[Your Phone Number]">[Your Phone Number]</a> or email <a href="mailto:[Your Email]">[Your Email]</a>.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- 8. FOOTER -->
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-brand">[Your Brand Name]</p>
+      <p>Mobile-friendly websites for local businesses.</p>
+    </div>
+    <div>
+      <p class="foot-title">Service area</p>
+      <p>Proudly serving [Your City, e.g., Cheyenne, WY] and nearby communities. Remote clients welcome.</p>
+    </div>
+    <div class="foot-links">
+      <a href="mailto:[Your Email]">[Your Email]</a>
+      <a href="tel:[Your Phone Number]">[Your Phone Number]</a>
+      <!-- Paste your Google Form / Tally onboarding link in the href below -->
+      <a class="onboard" href="YOUR_ONBOARDING_FORM_LINK">Existing Client? Submit Your Onboarding Info Here</a>
+    </div>
+  </div>
+  <div class="copy">&copy; <span id="yr">2026</span> [Your Brand Name]. All rights reserved.</div>
+</footer>
+
+<script>
+  var btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
+  function setMenu(open) { menu.hidden = !open; btn.setAttribute('aria-expanded', open); }
+  btn.addEventListener('click', function () { setMenu(btn.getAttribute('aria-expanded') !== 'true'); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  // Pre-select the plan when a pricing button is clicked
+  document.querySelectorAll('[data-plan]').forEach(function (a) {
+    a.addEventListener('click', function () { document.getElementById('interest').value = a.dataset.plan; });
+  });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
